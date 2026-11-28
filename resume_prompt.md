@@ -14,9 +14,9 @@ Finish the dotfiles/Claude tooling setup, then move on to home network security,
 
 ## Next steps (in order)
 1. Optional: search for Home Assistant skills. `thinking-red-team` is installed (user-invoked; authorized security review, exploit-path-or-drop rule) and ready for the network review.
-2. Home network security review. Discovery needed first: router/firewall, VLANs, devices, what is exposed, how Home Assistant is hosted.
-3. Set up Nora's phone with VPN and Home Assistant (depends on the network review for remote access design).
-4. Finalize the home secret manager (current state and definition of done not yet discussed).
+2. Home network security review. Context is already recorded in the homelab project: `~/Documents/projects/homelab` (its `resume_prompt.md`, `docs/network.md`, `ISSUES.md`) and its memory under `claude/projects/-Users-austin-Documents-projects-home-network-media-server/memory/` and `...-homelab/memory/`. Read those first, do not re-ask. Summary: ER605 + Omada + TL-SG2218P, VLANs mgmt/iot/cams/guest with enforced Gateway ACLs (IoT isolation done 2026-11-12), only Jellyfin public via Cloudflare Tunnel + Access, personal access via self-hosted WireGuard (no Tailscale), Home Assistant not exposed. No cloud services rule applies (exceptions: Cloudflare for Jellyfin, Ente Auth sync).
+3. Nora's phone (homelab resume next-step 2 and the "Nora's phone setup" paragraph): WireGuard via a spare peer (10.13.13.3) with on-demand off for all five home SSIDs, plus a non-admin HA login and Companion app (internal URL `http://192.168.2.6:8123`, SSIDs `busted` and `busted5g`). Instructions were given 2026-11-09, completion not confirmed, paused 2026-11-12. Verify handshake from the `network` LXC (104), delete `services/network/peer2-qr.png` (private key) after scanning. Check peer numbering: the homelab notes call peer2 both the user's computer (#31) and the spare used for Nora.
+4. Finalize the home secret manager = Vaultwarden on LXC 106 (`vault.sphodros.com`), `ISSUES.md` #84 in the homelab repo. Built, backing up nightly with verified NAS pull, restore tested. Remaining: imports (Apple Passwords, LastPass), Nora's account, Household collection, weekly vzdump, stale-backup alert, off-site rotated USB with encrypted export, emergency kit, Terraform, then SOPS + age phase 2.
 
 ## Key decisions
 - Own marketplace. Third-party plugins pinned by full `sha`; exception: a single skill that upstream only ships inside a larger plugin may be vendored under `plugins/<name>/` unmodified with LICENSE and upstream commit recorded.
@@ -27,7 +27,7 @@ Finish the dotfiles/Claude tooling setup, then move on to home network security,
 
 ## Open questions
 - Make the marketplace repo public if private updates ever fail?
-- Network security, Nora's phone and secret manager: scope and current setup unknown.
+- Which of the homelab's open items count as "the network security review"? Candidates: ISSUES.md items on Home Assistant device audit, `busted_cams` on-demand exception check, firewall hardening follow-ups.
 
 ## File map
 - `claude/settings.json`: tracked Claude settings (plugins, model, plain ccstatusline status line)
